@@ -76,10 +76,3 @@ Final word vector = `w_i + w̃_i`.
 - **CBOW padding:** padded to `2*window_size` with mask, so the mean over context is computed correctly.
 - **GloVe optimizer:** AdaGrad per the paper. Adam works fine too, but AdaGrad is well-suited to the very sparse parameter updates here.
 
-## Extensions you can add
-
-- **Hierarchical softmax** as an alternative to NS — build a Huffman tree over the vocabulary; the loss becomes Π σ(±v_c · v_n) along the path. Useful for very large vocabs.
-- **Word-similarity benchmarks:** WordSim-353, SimLex-999 — load the pair-rating files and report Spearman correlation between cosine sim and human judgments.
-- **Analogy benchmarks:** Google's `questions-words.txt` (capitals, currencies, gender, verb tenses, etc.) — compute top-1 accuracy.
-- **fastText-style subword embeddings:** sum character n-gram embeddings into each word vector — handles OOVs.
-- **Phrase detection** with PMI thresholding before training (`new_york` → one token).
